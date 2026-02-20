@@ -1,0 +1,29 @@
+.banner-section {
+    padding: 4rem 1.5rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.banner-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: inherit;
+}
+
+.banner-subtitle {
+    font-size: 1.25rem;
+    color: inherit;
+    opacity: 0.9;
+}
+
+.banner-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}

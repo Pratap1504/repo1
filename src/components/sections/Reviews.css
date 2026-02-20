@@ -1,0 +1,132 @@
+.reviews-section {
+    padding: 5rem 0;
+    /* Removing container padding for full width scroll */
+    background-color: var(--color-bg-white);
+    overflow: hidden;
+    /* Hide scrollbars */
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 0 1.5rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-main);
+}
+
+.section-subtitle {
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+}
+
+.reviews-marquee-container {
+    width: 100%;
+    position: relative;
+}
+
+/* Gradient masks for smooth fade edges */
+.reviews-marquee-container::before,
+.reviews-marquee-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 150px;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.reviews-marquee-container::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-bg-white), transparent);
+}
+
+.reviews-marquee-container::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-bg-white), transparent);
+}
+
+.reviews-track {
+    display: flex;
+    gap: 2rem;
+    /* Ensure width is calculated correctly for the animation */
+    width: max-content;
+    /* Reduce animation duration slightly to match standard reading speed, or keep smooth */
+    animation: scroll 60s linear infinite;
+
+    /* GPU Acceleration properties */
+    transform: translateZ(0);
+    will-change: transform;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Pause animation on hover for readability */
+.reviews-track:hover {
+    animation-play-state: paused;
+}
+
+.review-card {
+    background: var(--color-bg-light);
+    padding: 2.5rem 2rem;
+    /* bit more vertical padding */
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    width: 400px;
+    height: 100%;
+    /* varying heights looked messy, keep stretch but align content top */
+    min-height: 200px;
+    /* Ensure they have a substantial feel even if short */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Center content vertically if card is tall? or flex-start */
+    justify-content: flex-start;
+    /* Keep text and name together at top */
+    gap: 1.5rem;
+    /* Consistent gap between text and name */
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.review-text {
+    font-size: 1.05rem;
+    color: var(--color-text-main);
+    margin-bottom: 0;
+    /* Handled by flex gap now */
+    line-height: 1.6;
+    font-family: var(--font-body);
+}
+
+.review-author h4 {
+    font-size: 0.95rem;
+    color: var(--color-brand-pink);
+    font-weight: 600;
+    margin: 0;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        /* Move left by 50% of the total track width (since track is doubled) */
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@media (max-width: 768px) {
+    .review-card {
+        width: 300px;
+        padding: 1.5rem;
+    }
+
+    .reviews-track {
+        animation-duration: 40s;
+        /* Faster on smaller screens if needed, or keep same */
+    }
+}

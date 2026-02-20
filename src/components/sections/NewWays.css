@@ -1,0 +1,101 @@
+.new-ways-section {
+    padding: var(--section-padding);
+    background-color: #f9fafb;
+    /* Light gray background to distinguish from white cards */
+}
+
+.ways-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.way-card {
+    display: flex;
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 300px;
+}
+
+.way-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.way-card.reverse {
+    flex-direction: row-reverse;
+}
+
+.way-content {
+    flex: 1;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.way-image {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.way-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.way-card:hover .way-image img {
+    transform: scale(1.05);
+    /* Subtle zoom on hover */
+}
+
+.way-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--color-text-dark);
+}
+
+.way-tagline {
+    font-size: 1.1rem;
+    color: #555555;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+
+    .way-card,
+    .way-card.reverse {
+        flex-direction: column-reverse;
+        /* Internal visual flow: Image top, Text bottom usually better, but let's stick to design. 
+                                           Actually, traditionally cards stack Image Top -> Content Bottom. 
+                                           Let's enforce Image on Top for mobile. */
+        flex-direction: column-reverse;
+    }
+
+    /* Wait, flex-direction column puts first child on top. 
+       .way-card children: [0]Content, [1]Image.
+       column-reverse puts [1]Image on Top, [0]Content on Bottom. Correct.
+    */
+
+    .way-content {
+        padding: 2rem;
+        align-items: center;
+        text-align: center;
+    }
+
+    .way-image {
+        height: 250px;
+        /* Fixed height for mobile image */
+        flex: none;
+    }
+}

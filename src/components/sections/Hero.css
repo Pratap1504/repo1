@@ -1,0 +1,188 @@
+.hero {
+    position: relative;
+    min-height: 90vh;
+    /* Full screen impact */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: -80px;
+    /* Offset for fixed header if transparent */
+    padding-top: 80px;
+}
+
+/* 
+  Using the brand gradient. 
+  The user asked for: "similar gradient view for the website but as per eventshoppe logo colors"
+*/
+.hero-gradient-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-main);
+    z-index: -1;
+}
+
+/* Optional: Add a subtle texture or organic shape if desired later */
+
+/* .hero-content updated below to support absolute positioning of image */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    /* Ensure text is above image */
+    display: flex;
+    align-items: center;
+    /* justify-content: space-between; Removed to rely on text constraints */
+    text-align: left;
+    color: var(--color-text-light);
+    height: 100%;
+}
+
+.hero-text-content {
+    max-width: 600px;
+    animation: fadeInUp 1s ease-out;
+    flex: 1;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    /* Increased size for impact */
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.95;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.hero-support-text {
+    font-size: 1.1rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    opacity: 0.8;
+    font-family: var(--font-body);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1.5rem;
+}
+
+.hero-cta-primary {
+    font-size: 1.1rem;
+    padding: 1rem 2rem;
+    background-color: var(--color-bg-white);
+    color: var(--color-brand-pink);
+    border: none;
+}
+
+.hero-cta-primary:hover {
+    background-color: #f0f0f0;
+    color: var(--color-brand-orange);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hero-cta-secondary {
+    font-size: 1.1rem;
+    padding: 1rem 2rem;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: white;
+}
+
+.hero-cta-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: white;
+    transform: translateY(-2px);
+}
+
+.hero-illustration-wrapper {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 95%;
+    /* Hit the height, slight breathing room at very top if needed, or 100% */
+    width: 60vw;
+    /* Take up right side of screen */
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    animation: fadeInRight 1s ease-out;
+    pointer-events: none;
+    /* Let clicks pass through if it overlaps text area slightly */
+    z-index: 0;
+}
+
+.hero-illustration {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom right;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.15));
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+        padding-top: 2rem;
+    }
+
+    .hero-text-content {
+        max-width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-illustration-wrapper {
+        max-width: 100%;
+        justify-content: center;
+    }
+
+    .hero-illustration {
+        max-height: 400px;
+    }
+}

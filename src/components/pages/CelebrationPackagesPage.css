@@ -1,0 +1,28 @@
+.celebration-packages-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-light);
+}
+
+.celebration-packages-page .page-content {
+    flex: 1;
+    padding-top: 100px;
+    padding-bottom: 4rem;
+}
+
+.packages-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+    .packages-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        /* Stack vertically for now as they are detailed cards, or maybe 2 cols if wide enough */
+    }
+}

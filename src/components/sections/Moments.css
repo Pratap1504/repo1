@@ -1,0 +1,103 @@
+.moments-section {
+    padding: var(--section-padding);
+    background-color: var(--color-bg-white);
+}
+
+.moments-scroll-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    /* Space for scrollbar */
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+
+    /* Hide scrollbar for Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand-orange) #E0E0E0;
+}
+
+/* Custom Scrollbar Styling for Webkit */
+.moments-scroll-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.moments-scroll-container::-webkit-scrollbar-track {
+    background: #E0E0E0;
+    border-radius: 4px;
+}
+
+.moments-scroll-container::-webkit-scrollbar-thumb {
+    background: var(--color-brand-orange);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.moments-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: #e65100;
+    /* Darker orange on hover */
+}
+
+.moment-card {
+    flex: 0 0 300px;
+    /* Fixed width for each reel card */
+    height: 500px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease;
+}
+
+.moment-card:hover {
+    transform: translateY(-5px);
+}
+
+.moment-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.play-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.moment-card:hover .play-overlay {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.play-button {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-brand-orange);
+    /* Or Brand Pink depending on preference */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.moment-card:hover .play-button {
+    transform: scale(1.1);
+    background: #fff;
+}
+
+@media (max-width: 768px) {
+    .moment-card {
+        flex: 0 0 260px;
+        height: 400px;
+    }
+}
