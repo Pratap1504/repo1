@@ -12,7 +12,13 @@ const CategorySidebar = ({ categories, selectedCategory, onSelectCategory }) => 
                         className={`category-item ${selectedCategory === category.id ? 'active' : ''}`}
                         onClick={() => onSelectCategory(category.id)}
                     >
-                        <span className="category-icon">{category.icon}</span>
+                        <span className="category-icon">
+                            {category.icon && category.icon.startsWith('http') ? (
+                                <img src={category.icon} alt={category.name} className="sidebar-category-img" />
+                            ) : (
+                                category.icon
+                            )}
+                        </span>
                         <span className="category-name">{category.name}</span>
                     </button>
                 ))}
